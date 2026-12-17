@@ -44,7 +44,10 @@ function readLine() {
       noInputNoted = true;
       self.postMessage({ type: 'no-input' });
     }
-    return null;
+    // No shared buffer means this page is not cross-origin isolated, so there is
+    // no way to hand the program a line. Stop at the read: carrying on with end
+    // of input would run the rest of the program on an empty answer.
+    throw new Error('the program reads input, and this page cannot supply it: the run stopped at the read');
   }
   const ctrl = new Int32Array(inputBuffer, 0, 4);
   const data = new Uint8Array(inputBuffer, 16);

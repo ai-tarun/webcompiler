@@ -94,8 +94,8 @@ Cross-Origin-Embedder-Policy: require-corp
   ignores `_headers` cannot send them. There the browser withholds
   `SharedArrayBuffer`, a running program cannot be paused, and the app says so
   in the console instead of failing silently: it prints that live input needs
-  the two headers and that a read system call returns end of input. The program
-  still runs, it just gets no line.
+  the two headers, and a program that reaches a read stops there with an error
+  rather than carrying on with an empty answer.
 
 ## System calls
 

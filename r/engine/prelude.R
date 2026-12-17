@@ -8,7 +8,8 @@
 # "" at once. Here every read is parked on a JavaScript promise instead: the
 # Worker that runs R suspends at webr::eval_js(..., await = TRUE), the page is
 # told a line is wanted, and the promise is resolved with the line the visitor
-# types. No shared buffer and no cross origin headers are involved.
+# types. webR serves the awaited promise with a synchronous request, so the page
+# must be cross-origin isolated (COOP + COEP); without them the read throws.
 
 .wc_channel <- "wc-r-stdin"
 .wc_eof <- "<<webcompiler-eof-7f3a>>"

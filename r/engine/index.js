@@ -19,8 +19,9 @@
    so the prelude parks each read on a JavaScript promise that the Worker awaits
    with webr::eval_js(..., await = TRUE). This class talks to that promise over a
    BroadcastChannel: the Worker announces it wants a line, the page shows the
-   bar, and feed() hands the line over. No shared buffer and no cross origin
-   headers are involved, so this works on every host.
+   bar, and feed() hands the line over. webR serves that awaited promise with a
+   synchronous request, so the page must be cross-origin isolated: without COOP
+   and COEP a read throws and the run stops.
 
    R runs inside a Worker, so a runaway program is stopped by replacing that
    Worker, and the deadline is a terminate.

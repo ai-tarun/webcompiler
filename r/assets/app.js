@@ -18,6 +18,13 @@ const els = {
   stdinArea: $('stdinArea'), inputBar: $('inputBar'), stdinInput: $('stdinInput'), eofBtn: $('eofBtn'),
 };
 
+/* Live input needs SharedArrayBuffer, which browsers only expose to cross-origin
+   isolated pages (COOP + COEP headers). webR parks a read on a synchronous
+   request, so without the headers a program stops at its first read. */
+const ISOLATED = self.crossOriginIsolated === true && typeof SharedArrayBuffer === 'function';
+const READS_INPUT = /\b(readline|readLines|scan)\s*\(/;
+let inputNoted = false;
+
 const EXAMPLES = {
   hello: `cat("Hello, R", R.version.string, "\\n\\n")
 
@@ -134,6 +141,24 @@ function appendOutput(text, cls) {
 }
 function clearOutput() { els.output.textContent = ''; }
 
+/* Printed once, before a run that reads input, on a host that cannot pause R for
+   a line. The run still starts; it stops at its first read, under this note. */
+function noteInputSupport() {
+  if (ISOLATED || inputNoted) return;
+  inputNoted = true;
+  appendOutput(
+    '# live input needs the page to be cross-origin isolated, and this host did not send\n' +
+    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp,\n' +
+    '# so this program will stop at its first read. The stdin tab is a scratch pad only.\n' +
+    '# Cloudflare Pages and Netlify send both headers from the bundled _headers file; see\n' +
+    '# the README, "Live input and hosting".\n',
+    'out-warn',
+  );
+}
+
+const inputFailure = error =>
+  /sync-request|PostMessage channel/i.test(`${(error && error.message) || ''} ${(error && error.detail) || ''}`);
+
 /* ---------------- live input ---------------- */
 let liveActive = false;
 function showInputBar(show) {
@@ -214,6 +239,7 @@ async function runCode() {
   }
   const source = editor.getDoc();
   clearOutput();
+  if (!ISOLATED && READS_INPUT.test(source)) noteInputSupport();
   els.duration.textContent = '';
   setBusy(true);
   showPane('output');
@@ -224,6 +250,8 @@ async function runCode() {
       appendOutput(`\n✓ done · ${Math.round(result.durationMs)} ms\n`, 'out-ok');
     } else if (result.status === 'timeout') {
       appendOutput(`\n⏱ ${result.error.message}\n`, 'out-warn');
+    } else if (inputFailure(result.error)) {
+      appendOutput('\n✗ stopped at a read: R can only ask for a line when the page is cross-origin isolated, and this host did not send the two headers.\n', 'out-err');
     } else {
       appendOutput(`\n✗ ${result.error.message}\n`, 'out-err');
       if (result.error.detail) appendOutput(result.error.detail + '\n', 'out-meta');

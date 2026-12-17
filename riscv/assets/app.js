@@ -328,7 +328,7 @@ function noteInputSupport() {
   appendOutput(
     '# live input needs the page to be cross-origin isolated, and this host did not send\n' +
     '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp,\n' +
-    '# so a read system call returns end of input and the program carries on without it.\n' +
+    '# so a program that reads input stops at the read instead of carrying on without it.\n' +
     '# This app has no stdin tab. Cloudflare Pages and Netlify send both headers from the\n' +
     '# bundled _headers file; see the README, "Live input and hosting".\n',
     'out-warn',
