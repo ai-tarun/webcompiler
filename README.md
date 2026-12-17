@@ -67,11 +67,6 @@ that sends the two headers fourteen of the apps need,
 will show the pages but the engines will not start. Any static server that sends
 those headers works just as well.
 
-## Deploying
-
-Upload the tree as it is to a static host; there is nothing to compile first. The
-headers, MIME types, caching and the split files are all in [DEPLOY.md](DEPLOY.md).
-
 ## Licence
 
 The site's own code is AGPL-3.0-or-later. The engines and libraries it ships keep
