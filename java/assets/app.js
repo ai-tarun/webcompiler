@@ -285,16 +285,27 @@ function renderStatus() {
 }
 function setBusy(next) { busy = next; renderStatus(); }
 
+const READS_INPUT = /\bSystem\s*\.\s*in\b|\bScanner\b|\bBufferedReader\b|\bInputStreamReader\b/;
+
 function noteInputSupport(source) {
-  const readsInput = /\bSystem\s*\.\s*in\b|\bScanner\b|\bBufferedReader\b|\bInputStreamReader\b/.test(source);
-  if (!readsInput || ISOLATED) return;
+  if (!READS_INPUT.test(source) || ISOLATED) return;
   appendOutput(
-    '# live input needs the page to be cross-origin isolated: this host did not send\n' +
-    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp,\n' +
-    '# so a running program cannot pause for a line and System.in reads end of input at once.\n' +
-    '# Lines in the stdin tab are fed to the program instead. Cloudflare Pages and Netlify\n' +
-    '# send both headers from the bundled _headers file; see the README, "Live input and\n' +
-    '# hosting".\n',
+    '# this page is not cross-origin isolated: it did not receive\n' +
+    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp.\n' +
+    '# Without them a running program cannot pause for a line, so System.in reads end of\n' +
+    '# input at once and the stdin tab below is what the program reads. The site has to\n' +
+    '# send those two headers for live input.\n',
+    'out-warn',
+  );
+}
+/* An empty stdin tab on a host without isolation feeds the program end of input
+   at once, and it carries on with empty answers. Stop before the run instead. */
+function refuseWithoutInput() {
+  appendOutput(
+    '# the run was not started: this program reads input, the page is not cross-origin\n' +
+    '# isolated, and the stdin tab is empty, so it would only have received end of input.\n' +
+    '# Type the lines it should read into the stdin tab, or have the site send the two\n' +
+    '# headers so the program can pause and ask for them instead.\n',
     'out-warn',
   );
 }
@@ -339,6 +350,11 @@ async function runCode() {
   const source = editor.getDoc();
   clearOutput();
   clearDiagnostics();
+  if (!ISOLATED && READS_INPUT.test(source) && !(els.stdinArea && els.stdinArea.value.trim())) {
+    noteInputSupport(source);
+    refuseWithoutInput();
+    return;
+  }
   els.duration.textContent = '';
   setBusy(true);
   showPane('output');

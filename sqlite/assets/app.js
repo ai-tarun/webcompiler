@@ -266,12 +266,21 @@ function showInputBar(show, label) {
 function noteInputSupport() {
   if (ISOLATED) return;
   appendOutput(
-    '# this host cannot pause a running query for a parameter: the page is not\n' +
-    '# cross-origin isolated, because it did not send\n' +
+    '# this page is not cross-origin isolated: it did not receive\n' +
     '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp.\n' +
-    '# The Params tab is used for the values instead, and an empty one is bound as NULL.\n' +
-    '# Cloudflare Pages and Netlify send both headers from the bundled _headers file;\n' +
-    '# see the README, "Live parameters and hosting".\n',
+    '# Without them a running query cannot pause to ask for a parameter, so the Params tab\n' +
+    '# supplies the values. The site has to send those two headers for live parameters.\n',
+    'warn',
+  );
+}
+
+/* With no value in the Params tab every parameter would be bound as NULL, which
+   is a query that runs and answers the wrong question. Stop before it runs. */
+function refuseWithoutParams() {
+  appendOutput(
+    '# the script was not run: it asks for parameters, the page is not cross-origin\n' +
+    '# isolated, and the Params tab has no values, so every parameter would have been NULL.\n' +
+    '# Fill the Params tab, or have the site send the two headers so the query can ask.\n',
     'warn',
   );
 }
@@ -579,7 +588,15 @@ async function runCode() {
 
   try { await scanParams(); } catch { /* keep the previous list */ }
   const params = paramsForRun();
-  if (scannedParams.length && !ISOLATED) noteInputSupport();
+  if (!ISOLATED && scannedParams.length) {
+    noteInputSupport();
+    if (!Object.keys(params).length) {
+      refuseWithoutParams();
+      els.resultsEmpty.textContent = 'Not started.';
+      setBusy(false);
+      return;
+    }
+  }
   appendOutput(`# running ${scannedParams.length ? 'a script with parameters' : 'a script'}\n`, 'meta');
 
   try {

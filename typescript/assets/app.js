@@ -38,15 +38,28 @@ function armInputBar() {
   promptTimer = setTimeout(() => { if (busy) showInputBar(true); }, 400);
 }
 
+const READS_INPUT = /\breadline\b/;
+
 function noteInputSupport(source) {
   if (!runWantsInput) return;
   if (ISOLATED) return;
   appendOutput(
-    '# live input needs the page to be cross-origin isolated: this host did not send\n' +
-    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp,\n' +
-    '# so a running program cannot pause for a line. The stdin tab below is fed to the\n' +
-    '# program instead. Cloudflare Pages and Netlify send both headers from the bundled\n' +
-    '# _headers file; see the README, "Live input and hosting".\\n',
+    '# this page is not cross-origin isolated: it did not receive\n' +
+    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp.\n' +
+    '# Without them a running program cannot pause for a line, so the stdin tab below is\n' +
+    '# what the program reads. The site has to send those two headers for live input.\n',
+    'out-warn',
+  );
+}
+
+/* An empty stdin tab on a host without isolation feeds the program end of input
+   at once, and it carries on with empty answers. Stop before the run instead. */
+function refuseWithoutInput() {
+  appendOutput(
+    '# the run was not started: this program reads input, the page is not cross-origin\n' +
+    '# isolated, and the stdin tab is empty, so it would only have received end of input.\n' +
+    '# Type the lines it should read into the stdin tab, or have the site send the two\n' +
+    '# headers so the program can pause and ask for them instead.\n',
     'out-warn',
   );
 }
@@ -319,6 +332,12 @@ async function runCode() {
   const source = editor.getDoc();
   const mode = els.modeSelect.value;
   clearOutput();
+  runWantsInput = READS_INPUT.test(source);
+  if (!ISOLATED && runWantsInput && !(els.stdinArea && els.stdinArea.value.trim())) {
+    noteInputSupport(source);
+    refuseWithoutInput();
+    return;
+  }
   clearDiagnostics();
   els.duration.textContent = '';
   setBusy(true);
@@ -326,7 +345,7 @@ async function runCode() {
   const started = performance.now();
   streamSink = true;
   streamed = false;
-  runWantsInput = /\breadline\b/.test(source);
+  runWantsInput = READS_INPUT.test(source);
   noteInputSupport(source);
   armInputBar();
   try {

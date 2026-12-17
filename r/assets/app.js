@@ -147,11 +147,10 @@ function noteInputSupport() {
   if (ISOLATED || inputNoted) return;
   inputNoted = true;
   appendOutput(
-    '# live input needs the page to be cross-origin isolated, and this host did not send\n' +
-    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp,\n' +
-    '# so this program will stop at its first read. The stdin tab is a scratch pad only.\n' +
-    '# Cloudflare Pages and Netlify send both headers from the bundled _headers file; see\n' +
-    '# the README, "Live input and hosting".\n',
+    '# this page is not cross-origin isolated: it did not receive\n' +
+    '# Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp.\n' +
+    '# Without them R cannot pause for a line, so a program that reads input stops at its\n' +
+    '# first read. The stdin tab is a scratch pad only.\n',
     'out-warn',
   );
 }

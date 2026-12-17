@@ -31,7 +31,7 @@ io.write = function(...)
   for i = 1, n do __write(__fmt((select(i, ...)))) end
   return io
 end
-io.read = function(fmt) return __read(fmt) end
+io.read = function(fmt) local v = __read(fmt) if v == false then return nil end return v end
 `;
 
 let engine = null;
@@ -105,7 +105,7 @@ function makeReader(stdin, buffer) {
 }
 
 function readInput(fmt) {
-  if (!reader) return null;
+  if (!reader) return false;
   if (fmt === 'a' || fmt === '*a' || fmt === 'A') {
     let all = '';
     for (;;) {
@@ -116,10 +116,10 @@ function readInput(fmt) {
     return all;
   }
   const line = reader.line();
-  if (line === null) return null;
+  if (line === null) return false;
   if (fmt === 'n' || fmt === '*n' || fmt === 'N') {
     const match = line.match(/-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/);
-    return match ? Number(match[0]) : null;
+    return match ? Number(match[0]) : false;
   }
   return line;
 }
