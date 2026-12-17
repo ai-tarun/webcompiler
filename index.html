@@ -5,83 +5,214 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>webcompiler.online · compilers in the browser</title>
 <meta name="description" content="Fifteen language compilers and runtimes that work entirely in your browser. Nothing you type leaves your machine." />
+<link rel="stylesheet" href="./assets/app.css" />
 <style>
-  :root {
-    --bg: #0b0d12; --card: #13161d; --line: #232936; --ink: #e8ecf4; --muted: #9aa4b8;
-    --accent-a: #d4a94f; --accent-b: #c9862b; --accent-2: #7bd3e0;
-  }
-  html[data-theme="light"] {
-    --bg: #faf8f4; --card: #ffffff; --line: #e6e1d8; --ink: #1d1f24; --muted: #5f6672;
-    --accent-a: #b07c1f; --accent-b: #8a5f14; --accent-2: #2b7f8f;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand h1 { font-size: 20px; margin: 0; letter-spacing: 0.2px; }
-  .brand span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
-  .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); color: #14161b; font-weight: 700; }
-  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line);
-    border-radius: 10px; padding: 8px 14px; cursor: pointer; }
-  button:hover { border-color: var(--accent-a); }
-  p.lead { color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-  li a { display: block; padding: 16px 18px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
-  li a:hover { border-color: var(--accent-a); transform: translateY(-1px); }
-  li .name { font-weight: 600; }
-  li .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 20px; }
+/* Layout only. Surfaces, borders, radii, type and colour come from
+   assets/app.css tokens: --bg, --bg-soft, --panel, --panel-brd, --text,
+   --text-dim, --text-faint, --accent-a, --accent-grad, --radius-lg/md/sm,
+   --font-ui, --font-mono. */
+.shell { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 30px) 28px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 18px; align-items: start; }
+.main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.hero { padding: 26px 28px 28px; gap: 14px; }
+.hero h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+  background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { margin: 0; color: var(--text-dim); font-size: 14.5px; max-width: 52ch; }
+.hero .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+.langs-head { display: flex; align-items: baseline; justify-content: space-between; padding: 6px 2px 0; }
+.langs-head h3 { margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); font-weight: 700; }
+.langs-head span { font: 11px var(--font-mono); color: var(--text-faint); }
+.langs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.langs a { flex-direction: row; align-items: center; gap: 11px; padding: 11px 13px;
+  border-radius: var(--radius-md); text-decoration: none; color: var(--text);
+  transition: border-color 0.2s, transform 0.15s; }
+.langs a:hover { border-color: var(--panel-brd-strong); transform: translateY(-1px); }
+.langs a:focus-visible { outline: 2px solid var(--accent-a); outline-offset: 2px; }
+.langs .nm { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.langs .arw { margin-left: auto; color: var(--text-faint); font-size: 13px; }
+.langs a:hover .arw { color: var(--accent-a); }
+
+.ico { flex: 0 0 32px; width: 32px; height: 32px; border-radius: var(--radius-sm); display: grid; place-items: center;
+  background: var(--bg-soft); border: 1px solid var(--panel-brd); }
+.ico i { display: block; width: 17px; height: 17px; background: var(--text-dim);
+  -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.ico.mono { font: 700 10.5px var(--font-ui); color: var(--text-dim); letter-spacing: -0.02em; }
+.langs a:hover .ico i { background: var(--accent-a); }
+.langs a:hover .ico.mono { color: var(--accent-a); }
+
+.ico-python { --src: url(./assets/icons/python.svg); }
+.ico-c { --src: url(./assets/icons/c.svg); }
+.ico-cpp { --src: url(./assets/icons/cplusplus.svg); }
+.ico-javascript { --src: url(./assets/icons/javascript.svg); }
+.ico-typescript { --src: url(./assets/icons/typescript.svg); }
+.ico-lua { --src: url(./assets/icons/lua.svg); }
+.ico-sqlite { --src: url(./assets/icons/sqlite.svg); }
+.ico-riscv { --src: url(./assets/icons/riscv.svg); }
+.ico-php { --src: url(./assets/icons/php.svg); }
+.ico-ruby { --src: url(./assets/icons/ruby.svg); }
+.ico-zig { --src: url(./assets/icons/zig.svg); }
+.ico-go { --src: url(./assets/icons/go.svg); }
+.ico-r { --src: url(./assets/icons/r.svg); }
+
+.details { padding: 22px 24px 24px; gap: 10px; }
+.details h3 { margin: 0; font-size: 13.5px; font-weight: 700; }
+.details p { margin: 0; color: var(--text-dim); font-size: 13px; max-width: 76ch; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px;
+  padding-top: 14px; border-top: 1px solid var(--panel-brd); }
+.fact b { display: block; font-size: 12.5px; }
+.fact span { display: block; font-size: 11.5px; color: var(--text-faint); margin-top: 2px; }
+
+.rail { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 14px; }
+.me { display: flex; flex-direction: column; padding: 10px; text-decoration: none; color: inherit;
+  transition: border-color 0.2s; }
+.me:hover { border-color: var(--panel-brd-strong); }
+.me:focus-visible { outline: 2px solid var(--accent-a); outline-offset: 3px; }
+.portrait { position: relative; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 1 / 1;
+  background: var(--bg-soft); border: 1px solid var(--panel-brd); }
+.portrait video, .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait img { display: none; }
+.portrait video::-webkit-media-controls,
+.portrait video::-webkit-media-controls-enclosure,
+.portrait video::-internal-media-controls-overlay-cast-button,
+.portrait video::-webkit-media-controls-overlay-play-button { display: none !important; }
+.me-text { margin-top: 14px; padding: 0 8px 8px; }
+.me-name { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.me-sub { display: block; font: 11.5px var(--font-mono); color: var(--accent-a); margin-top: 5px; }
+.me:hover .me-name { color: var(--accent-a); }
+.sponsor { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
+  min-height: 300px; border: 1px dashed var(--panel-brd-strong); color: var(--text-dim);
+  text-align: center; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.sponsor:hover, .sponsor:focus-visible { border-color: var(--accent-a); color: var(--accent-a); }
+.sponsor:focus-visible { outline: 2px solid var(--accent-a); outline-offset: 3px; }
+
+.foot a { color: var(--accent-a); text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.foot a:focus-visible { outline: 2px solid var(--accent-a); outline-offset: 2px; }
+.foot .legal { display: block; margin-top: 4px; }
+
+@media (max-width: 1120px) { .langs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .shell { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .main { display: contents; }
+  .hero { order: 1; } .rail { order: 2; } .langs-head { order: 3; } .langs { order: 4; }
+  .details { order: 5; } .foot { order: 6; }
+  .rail { position: static; }
+  .me-name { font-size: 15px; }
+  .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .langs { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-height: 820px) { .rail { position: static; } }
+@media (prefers-reduced-motion: reduce) { .langs a, .me, .sponsor { transition: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <div class="logo">&lt;/&gt;</div>
-      <div><h1>webcompiler.online</h1><span>compilers and runtimes in the browser</span></div>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="32" height="32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent-a)"/><stop offset="1" style="stop-color:var(--accent-b)"/></linearGradient></defs><rect x="7" y="7" width="50" height="50" rx="14" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M26 22 L16 32 L26 42 M38 22 L48 32 L38 42" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 20 L28 44" stroke="#F1F5F9" stroke-width="4" stroke-linecap="round"/></svg>
     </div>
-    <button id="theme">Theme</button>
-  </header>
+    <div class="brand-text">
+      <h1>webcompiler.online</h1>
+      <span>compilers and runtimes in the browser</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+    </button>
+  </div>
+</header>
 
-  <p class="lead">Fifteen languages, each one compiled or interpreted on your own machine. No account, no upload, no server doing the work: every compiler in this list runs as WebAssembly inside the page.</p>
+<div class="shell">
+  <div class="main">
+    <section class="card hero">
+      <h2>Fifteen compilers, running in your browser.</h2>
+      <p>Real toolchains compiled to WebAssembly, in the page. No server, no account, nothing uploaded: your code and your input never leave your machine.</p>
+      <div class="chips">
+        <span class="co-chip">no server</span>
+        <span class="co-chip">no account</span>
+        <span class="co-chip">nothing leaves your machine</span>
+      </div>
+    </section>
 
-  <ul>
-    <li><a href="./python/"><span class="name">Python 3.13</span><span class="note">Pyodide, CPython on WebAssembly</span></a></li>
-    <li><a href="./c/"><span class="name">C</span><span class="note">Clang and LLD, WASI</span></a></li>
-    <li><a href="./cpp/"><span class="name">C++</span><span class="note">Clang and LLD, WASI</span></a></li>
-    <li><a href="./javascript/"><span class="name">JavaScript</span><span class="note">QuickJS</span></a></li>
-    <li><a href="./typescript/"><span class="name">TypeScript</span><span class="note">tsc in a Worker, QuickJS runtime</span></a></li>
-    <li><a href="./lua/"><span class="name">Lua 5.4</span><span class="note">wasmoon</span></a></li>
-    <li><a href="./sqlite/"><span class="name">SQLite</span><span class="note">sql.js, results grid</span></a></li>
-    <li><a href="./riscv/"><span class="name">RISC-V</span><span class="note">RV32IM assembler and simulator</span></a></li>
-    <li><a href="./java/"><span class="name">Java 21</span><span class="note">javac and TeaVM on WebAssembly</span></a></li>
-    <li><a href="./php/"><span class="name">PHP 8.3</span><span class="note">php-wasm</span></a></li>
-    <li><a href="./ruby/"><span class="name">Ruby 3.4</span><span class="note">ruby.wasm, input during the run</span></a></li>
-    <li><a href="./zig/"><span class="name">Zig 0.17</span><span class="note">the Zig compiler on wasm32-wasi</span></a></li>
-    <li><a href="./csharp/"><span class="name">C#</span><span class="note">Roslyn and .NET on WebAssembly</span></a></li>
-    <li><a href="./go/"><span class="name">Go 1.26</span><span class="note">cmd/compile and cmd/link on WebAssembly</span></a></li>
-    <li><a href="./r/"><span class="name">R 4.6</span><span class="note">webR, input during the run</span></a></li>
-  </ul>
+    <div class="langs-head"><h3>Languages</h3><span>15</span></div>
+    <div class="langs">
+      <a class="card" href="./python/"><span class="ico ico-python" aria-hidden="true"><i></i></span><span class="nm">Python 3.13</span><span class="arw">↗</span></a>
+      <a class="card" href="./c/"><span class="ico ico-c" aria-hidden="true"><i></i></span><span class="nm">C</span><span class="arw">↗</span></a>
+      <a class="card" href="./cpp/"><span class="ico ico-cpp" aria-hidden="true"><i></i></span><span class="nm">C++</span><span class="arw">↗</span></a>
+      <a class="card" href="./javascript/"><span class="ico ico-javascript" aria-hidden="true"><i></i></span><span class="nm">JavaScript</span><span class="arw">↗</span></a>
+      <a class="card" href="./typescript/"><span class="ico ico-typescript" aria-hidden="true"><i></i></span><span class="nm">TypeScript</span><span class="arw">↗</span></a>
+      <a class="card" href="./lua/"><span class="ico ico-lua" aria-hidden="true"><i></i></span><span class="nm">Lua 5.4</span><span class="arw">↗</span></a>
+      <a class="card" href="./sqlite/"><span class="ico ico-sqlite" aria-hidden="true"><i></i></span><span class="nm">SQLite</span><span class="arw">↗</span></a>
+      <a class="card" href="./riscv/"><span class="ico ico-riscv" aria-hidden="true"><i></i></span><span class="nm">RISC-V</span><span class="arw">↗</span></a>
+      <a class="card" href="./java/"><span class="ico mono" aria-hidden="true">Java</span><span class="nm">Java 21</span><span class="arw">↗</span></a>
+      <a class="card" href="./php/"><span class="ico ico-php" aria-hidden="true"><i></i></span><span class="nm">PHP 8.3</span><span class="arw">↗</span></a>
+      <a class="card" href="./ruby/"><span class="ico ico-ruby" aria-hidden="true"><i></i></span><span class="nm">Ruby 3.4</span><span class="arw">↗</span></a>
+      <a class="card" href="./zig/"><span class="ico ico-zig" aria-hidden="true"><i></i></span><span class="nm">Zig 0.17</span><span class="arw">↗</span></a>
+      <a class="card" href="./csharp/"><span class="ico mono" aria-hidden="true">C#</span><span class="nm">C#</span><span class="arw">↗</span></a>
+      <a class="card" href="./go/"><span class="ico ico-go" aria-hidden="true"><i></i></span><span class="nm">Go 1.26</span><span class="arw">↗</span></a>
+      <a class="card" href="./r/"><span class="ico ico-r" aria-hidden="true"><i></i></span><span class="nm">R 4.6</span><span class="arw">↗</span></a>
+    </div>
 
-  <footer>
-    Everything runs client-side. Your code and your input never leave the browser.
-    Some languages pause a running program for input, which needs two cross-origin headers; the README in each folder says which.
-  </footer>
+    <section class="card details">
+      <h3>What this is</h3>
+      <p>Each language page loads a real toolchain compiled to WebAssembly and runs it in a Worker, in the page. The compiler, the standard library and the editor are served from this site; nothing you type is uploaded anywhere.</p>
+      <p>Thirteen of the fifteen pause a running program and ask for a line. PHP and C# take their input before the run. The Python app fetches the Pyodide runtime from jsdelivr and checks it by SHA-256; the other fourteen load nothing from outside this tree.</p>
+      <div class="facts">
+        <div class="fact"><b>No server</b><span>the compiler runs in the tab</span></div>
+        <div class="fact"><b>No account</b><span>nothing to sign up for</span></div>
+        <div class="fact"><b>Free software</b><span>AGPL-3.0-or-later, source in the tree</span></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Everything runs client-side. Your code and your input never leave the browser.</span>
+      <span class="legal">The site's own code is free software under the AGPL-3.0-or-later: <a href="./LICENSE.md">licence</a>,
+      and every third-party component it ships is listed in <a href="./THIRD-PARTY.md">third-party notices</a>.</span>
+    </footer>
+  </div>
+
+  <aside class="rail">
+    <a class="card me" href="https://me.webcompiler.online" target="_blank" rel="noopener">
+      <div class="portrait">
+        <video autoplay muted loop playsinline preload="metadata" poster="./assets/landing/tarun-poster.jpg" aria-label="Tarun Choudhary">
+          <source src="./assets/landing/tarun-portrait.mp4" type="video/mp4" />
+        </video>
+        <img src="./assets/landing/tarun-poster.jpg" alt="Tarun Choudhary" />
+      </div>
+      <div class="me-text">
+        <span class="me-name">Tarun Choudhary</span>
+        <span class="me-sub">about me ↗</span>
+      </div>
+    </a>
+    <a class="card sponsor">Sponsor webcompiler.online. <br> Fifteen compilers, no ads, one sponsor slot.</a>
+  </aside>
 </div>
+
 <script>
+  const SPONSOR_DESTINATION = 'mailto:mail.tarunchoudhary@gmail.com?subject=Sponsoring%20webcompiler.online';
+  document.querySelector('.sponsor').href = SPONSOR_DESTINATION;
+
   const root = document.documentElement;
-  const saved = localStorage.getItem('wc-theme');
-  if (saved === 'light') root.dataset.theme = 'light';
-  document.getElementById('theme').addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    localStorage.setItem('wc-theme', next);
-  });
+  let dark = localStorage.getItem('wc-theme') !== 'light';
+  function applyTheme() {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('wc-theme', dark ? 'dark' : 'light');
+  }
+  applyTheme();
+  document.getElementById('themeToggle').addEventListener('click', () => { dark = !dark; applyTheme(); });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const v = document.querySelector('.portrait video');
+    const i = document.querySelector('.portrait img');
+    if (v && i) { v.remove(); i.style.display = 'block'; }
+  }
 </script>
 </body>
 </html>
