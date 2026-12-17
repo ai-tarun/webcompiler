@@ -1,0 +1,30 @@
+{
+  "engine": "Zig",
+  "compiler_version": "0.17.0",
+  "target": "wasm32-wasi",
+  "built_by": "zigtools/playground (MIT), https://github.com/zigtools/playground",
+  "built_with": "zig build -Drelease (zig and zls compiled for wasm32-wasi from upstream Zig)",
+  "retrieved": "2026-12-16",
+  "source_urls": {
+    "zig.wasm": "https://playground.zigtools.org/assets/zig-DhDqZ6o8.wasm",
+    "lib.tar.gz": "https://playground.zigtools.org/assets/zig.tar-CstUZ_57.gz",
+    "compiler_rt.o": "https://playground.zigtools.org/assets/compiler_rt-D18D8tZL.o"
+  },
+  "sha256": {
+    "zig.wasm": "ad3947de6d3ba470c08b4831144bc2f84f3b4df78e59e00c6007045998887930",
+    "lib.tar.gz": "45ac97dbb41e9701e43b45cdeb2bdad85f2db8056170ab099015391e7c6b461c",
+    "compiler_rt.o": "9df34761d48a7b72e2f325b085e35c3f1a388bc0a41fb1e0f9568dcb4cd11139"
+  },
+  "bytes": {
+    "zig.wasm": 3546572,
+    "lib.tar.gz": 3402309,
+    "compiler_rt.o": 217453
+  },
+  "invocation": "zig.wasm build-exe main.zig compiler_rt.o -fno-compiler-rt -fno-ubsan-rt",
+  "preopens": {
+    ".": "main.zig and compiler_rt.o",
+    "/lib": "the unpacked standard library",
+    "/cache": "Zig's build cache, kept in memory between runs"
+  },
+  "notes": "compiler_rt.o is passed in precompiled and -fno-compiler-rt keeps the compiler from rebuilding it on every run, which is where most of the compile time goes."
+}

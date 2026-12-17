@@ -1,0 +1,9 @@
+{
+  "name": "@tarun-choudhary/c-language-engine",
+  "version": "0.0.0-phase3",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

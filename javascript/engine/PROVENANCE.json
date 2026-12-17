@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "javascript-browser-engine",
+    "version": "0.1.0",
+    "license": "SACL-1.0-DRAFT",
+    "copyright": "Copyright (C) 2026 tarun choudhary",
+    "sourceArchive": "dist/SOURCE_SNAPSHOT.tar",
+    "sourceSha256": "754cba9626ac7bf654837ec9b406512fd2b2040d554af784fd0fa92dec60c89b",
+    "sourceFiles": [
+      "LICENSE",
+      "PROJECT_NOTICE.txt",
+      "README.md",
+      "package-lock.json",
+      "package.json",
+      "scripts/build.mjs",
+      "scripts/source-archive.mjs",
+      "src/api/errors.js",
+      "src/execution/protocol.js",
+      "src/index.d.ts",
+      "src/index.js",
+      "src/lifecycle/controller.js",
+      "src/limits/policy.js",
+      "src/runtime/output.js",
+      "src/runtime/quickjs.js",
+      "src/runtime/session.js",
+      "src/runtime/worker.js",
+      "src/security/validate.js",
+      "third_party/runtime-notices.txt"
+    ]
+  },
+  "runtime": {
+    "variant": "@jitl/quickjs-wasmfile-release-sync",
+    "version": "0.32.0",
+    "sourceCommit": "df4efb9ef2cb25c417ecb57986da462d11b244ed",
+    "quickjsVersion": "2025-09-13",
+    "quickjsCommit": "f1139494d18a2053630c5ed3384a42bb70db3c53",
+    "emscriptenVersion": "5.0.1",
+    "emscriptenCommit": "8c5f43157a3f069ade75876e23061330521eabde",
+    "emsdkImageDigest": "sha256:40a30b0e22be2b1fce570a5fcbf8124c4ccb22962b49850546863da07d374a51",
+    "wasm": "dist/emscripten-module.wasm",
+    "wasmSha256": "105c3bed22d457e43e3d1c3c1c6959fda62a8fe06f0fc8a985303c3a2be72232"
+  },
+  "notices": {
+    "file": "dist/THIRD_PARTY_NOTICES.txt",
+    "sdkSourceSha256": "033706c91a1a76d2eca1ae74daca5b5a9a1a98410e7dd587099a1d4358c655c9"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "engine": {
+    "name": "browser-cpp-engine",
+    "version": "0.1.0-rc.1",
+    "license": "SEE LICENSE IN LICENSE"
+  },
+  "toolchain": {
+    "compiler": "Clang 8.0.1",
+    "linker": "LLD 8.0.1",
+    "abi": "wasi_unstable",
+    "runtime": "binji/wasm-clang host and MemFS at the pinned upstream commit",
+    "upstreamCommit": "648c4a89997a351eef75cdaec3ef5b89d4937dec",
+    "notices": [
+      "poc/vendor/wasm-clang/LICENSE",
+      "poc/vendor/wasm-clang/LICENSE.llvm",
+      "THIRD_PARTY_NOTICES.txt"
+    ]
+  },
+  "browsersVerifiedBySuite": [
+    "Chromium",
+    "Firefox"
+  ],
+  "safari": "unverified",
+  "publicStandards": [
+    "c++11",
+    "c++14",
+    "c++17"
+  ],
+  "assets": [
+    {
+      "path": "poc/vendor/wasm-clang/clang",
+      "bytes": 31214472,
+      "sha256": "2a466f0e990329d3230b869d04fc20803eae96a7feb3a3f6c93e25a77b8aed1d"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/lld",
+      "bytes": 19490094,
+      "sha256": "36419ed202011765222098d7701218378b67f634d50f0a4625059ae2c9860f48"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/memfs",
+      "bytes": 345442,
+      "sha256": "2c72ee42bd9430029dda8c6bafc9f37143f6fe88d5f1ea950a70259ab748bcfe"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/sysroot.tar",
+      "bytes": 9297920,
+      "sha256": "2435a7b549af30c2be7ec249c405bc2e911ab0c6003012f0909ec3c131bff867"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/shared.js",
+      "bytes": 23973,
+      "sha256": "4de0be862bda1a7571c1f0632abe3c62c47a56e734cc6b703155805a4b160b1c"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/LICENSE.llvm",
+      "bytes": 15140,
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/shared-patched.js",
+      "bytes": 24037,
+      "sha256": "c4201dfdc9efa2c968e42ea586d263d9f44e6cf12acda0bd16af2274b27f1f61"
+    }
+  ],
+  "packageFiles": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1149,
+      "sha256": "71fceb16bca3f1b150917dca12e3d4b690b52398a16e06bb576eaf0bfc8c54ba"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 5197,
+      "sha256": "3e0d9da1f75e3df769d3c36894246126147b9360db004119f752a811e1c3bc17"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3764,
+      "sha256": "c95d3eb5043269adccfccf089f40eab6a615dd8b2616091b6b7e6626141e6b65"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 1171,
+      "sha256": "c9fa2ea17a2e871ce06fd08b61ba210fbba5814f032017b4290e2131173e32d9"
+    },
+    {
+      "path": "example/example.js",
+      "bytes": 1024,
+      "sha256": "ae45128592c643c982a4bf88c462634ac5a5c4e5cb058e63c26b304dde8eabbc"
+    },
+    {
+      "path": "example/index.html",
+      "bytes": 134,
+      "sha256": "41ab27ac8d57046321ed511f9b2423c127b939f3f2f7af22265fed0bc03d6b42"
+    },
+    {
+      "path": "guide/api/README.md",
+      "bytes": 10613,
+      "sha256": "3636d3686a4e5363e0cd45be947d63312358ca09254b2072dd28cca8e8e7854d"
+    },
+    {
+      "path": "guide/security/README.md",
+      "bytes": 4431,
+      "sha256": "825f142f49079fd65d39a5c8533848ede1f27a3eca706fd98a5597c9404f8f77"
+    },
+    {
+      "path": "guide/testing/README.md",
+      "bytes": 2381,
+      "sha256": "78a3c9e7e1658702ae4aac21784bb0e5b0b716b649cb56e4de72e9bc4d53ef6f"
+    },
+    {
+      "path": "guide/toolchain/README.md",
+      "bytes": 2459,
+      "sha256": "fb7be4ae7738958406e48c95302e82b6ba5b49d803756c794163ac6f30375533"
+    },
+    {
+      "path": "package.json",
+      "bytes": 186,
+      "sha256": "b4e1a0020e72c800a7bd3438871c890c74502c093ab2d654e244ba8f4ac85315"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/LICENSE.llvm",
+      "bytes": 15140,
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/clang",
+      "bytes": 31214472,
+      "sha256": "2a466f0e990329d3230b869d04fc20803eae96a7feb3a3f6c93e25a77b8aed1d"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/lld",
+      "bytes": 19490094,
+      "sha256": "36419ed202011765222098d7701218378b67f634d50f0a4625059ae2c9860f48"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/memfs",
+      "bytes": 345442,
+      "sha256": "2c72ee42bd9430029dda8c6bafc9f37143f6fe88d5f1ea950a70259ab748bcfe"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/shared-patched.js",
+      "bytes": 24037,
+      "sha256": "c4201dfdc9efa2c968e42ea586d263d9f44e6cf12acda0bd16af2274b27f1f61"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/shared.js",
+      "bytes": 23973,
+      "sha256": "4de0be862bda1a7571c1f0632abe3c62c47a56e734cc6b703155805a4b160b1c"
+    },
+    {
+      "path": "poc/vendor/wasm-clang/sysroot.tar",
+      "bytes": 9297920,
+      "sha256": "2435a7b549af30c2be7ec249c405bc2e911ab0c6003012f0909ec3c131bff867"
+    },
+    {
+      "path": "src/compiler-error.js",
+      "bytes": 297,
+      "sha256": "cf821834e91aa105eea9cd06edcde3090b82ff3ba2873026ba4dbf63697e1a10"
+    },
+    {
+      "path": "src/compiler-options.js",
+      "bytes": 1830,
+      "sha256": "174bd4db13fdd9bf89f6eecbf4b8c9052eb5e072bda421dc8f727eb060d1cf04"
+    },
+    {
+      "path": "src/index.js",
+      "bytes": 8349,
+      "sha256": "73853b3a7aa562bc657d4c75be9fa0d7b4c02ba65f1761ae14173e41646f5cf3"
+    },
+    {
+      "path": "src/project.js",
+      "bytes": 2624,
+      "sha256": "b9ebdd65219491a3b5e77adf05ff3e02d9c9c5b54f03b888056ada0ac3ca1773"
+    },
+    {
+      "path": "src/resource-limits.js",
+      "bytes": 318,
+      "sha256": "2bef57490ad1d7bcdf4ba3c02d8ae2b98a38011532efdfea3a3062b8c0ff94b5"
+    },
+    {
+      "path": "src/virtual-fs.js",
+      "bytes": 3403,
+      "sha256": "6911c3634244cddebbafb035a0ff6f89c5d4eb0a513047f34885aa7e351ff2e7"
+    },
+    {
+      "path": "src/worker-client.js",
+      "bytes": 5313,
+      "sha256": "29596aaadb229d02652dae8cfb1de6b9718604b0aef65bac18e95685145037f0"
+    },
+    {
+      "path": "src/worker-result.js",
+      "bytes": 3260,
+      "sha256": "761a9723e7762453ad648d0751e32b30ce022880883c7ec31639e0248c5a7807"
+    },
+    {
+      "path": "worker/compiler-worker.js",
+      "bytes": 2179,
+      "sha256": "678089770c99208e916bd2407e07143cb09770e04e8cd0f482c33591a816a976"
+    },
+    {
+      "path": "worker/protocol.js",
+      "bytes": 7301,
+      "sha256": "4763743b6959b7b03a3e01dfc4c3d5756745d646f0f20a2367b50f2b89f46191"
+    },
+    {
+      "path": "worker/runtime.js",
+      "bytes": 9077,
+      "sha256": "04e664aa416d8dae8076a2579f56d71631b038611d44ee846ba83d217228fcbf"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>webcompiler.online · compilers in the browser</title>
+<meta name="description" content="Fifteen language compilers and runtimes that work entirely in your browser. Nothing you type leaves your machine." />
+<style>
+  :root {
+    --bg: #0b0d12; --card: #13161d; --line: #232936; --ink: #e8ecf4; --muted: #9aa4b8;
+    --accent-a: #d4a94f; --accent-b: #c9862b; --accent-2: #7bd3e0;
+  }
+  html[data-theme="light"] {
+    --bg: #faf8f4; --card: #ffffff; --line: #e6e1d8; --ink: #1d1f24; --muted: #5f6672;
+    --accent-a: #b07c1f; --accent-b: #8a5f14; --accent-2: #2b7f8f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand h1 { font-size: 20px; margin: 0; letter-spacing: 0.2px; }
+  .brand span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+  .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); color: #14161b; font-weight: 700; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  button:hover { border-color: var(--accent-a); }
+  p.lead { color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  li a { display: block; padding: 16px 18px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  li a:hover { border-color: var(--accent-a); transform: translateY(-1px); }
+  li .name { font-weight: 600; }
+  li .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">&lt;/&gt;</div>
+      <div><h1>webcompiler.online</h1><span>compilers and runtimes in the browser</span></div>
+    </div>
+    <button id="theme">Theme</button>
+  </header>
+
+  <p class="lead">Fifteen languages, each one compiled or interpreted on your own machine. No account, no upload, no server doing the work: every compiler in this list runs as WebAssembly inside the page.</p>
+
+  <ul>
+    <li><a href="./python/"><span class="name">Python 3.13</span><span class="note">Pyodide, CPython on WebAssembly</span></a></li>
+    <li><a href="./c/"><span class="name">C</span><span class="note">Clang and LLD, WASI</span></a></li>
+    <li><a href="./cpp/"><span class="name">C++</span><span class="note">Clang and LLD, WASI</span></a></li>
+    <li><a href="./javascript/"><span class="name">JavaScript</span><span class="note">QuickJS</span></a></li>
+    <li><a href="./typescript/"><span class="name">TypeScript</span><span class="note">tsc in a Worker, QuickJS runtime</span></a></li>
+    <li><a href="./lua/"><span class="name">Lua 5.4</span><span class="note">wasmoon</span></a></li>
+    <li><a href="./sqlite/"><span class="name">SQLite</span><span class="note">sql.js, results grid</span></a></li>
+    <li><a href="./riscv/"><span class="name">RISC-V</span><span class="note">RV32IM assembler and simulator</span></a></li>
+    <li><a href="./java/"><span class="name">Java 21</span><span class="note">javac and TeaVM on WebAssembly</span></a></li>
+    <li><a href="./php/"><span class="name">PHP 8.3</span><span class="note">php-wasm</span></a></li>
+    <li><a href="./ruby/"><span class="name">Ruby 3.4</span><span class="note">ruby.wasm, input during the run</span></a></li>
+    <li><a href="./zig/"><span class="name">Zig 0.17</span><span class="note">the Zig compiler on wasm32-wasi</span></a></li>
+    <li><a href="./csharp/"><span class="name">C#</span><span class="note">Roslyn and .NET on WebAssembly</span></a></li>
+    <li><a href="./go/"><span class="name">Go 1.26</span><span class="note">cmd/compile and cmd/link on WebAssembly</span></a></li>
+    <li><a href="./r/"><span class="name">R 4.6</span><span class="note">webR, input during the run</span></a></li>
+  </ul>
+
+  <footer>
+    Everything runs client-side. Your code and your input never leave the browser.
+    Some languages pause a running program for input, which needs two cross-origin headers; the README in each folder says which.
+  </footer>
+</div>
+<script>
+  const root = document.documentElement;
+  const saved = localStorage.getItem('wc-theme');
+  if (saved === 'light') root.dataset.theme = 'light';
+  document.getElementById('theme').addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    localStorage.setItem('wc-theme', next);
+  });
+</script>
+</body>
+</html>

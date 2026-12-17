@@ -1,0 +1,21 @@
+{
+  "name": "pylab-python-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A reusable browser CPython engine with isolated execution and compiler inspection.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tarun-choudhary-dev/python.git"
+  },
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "python-engine/",
+    "runtime/",
+    "README.md",
+    "THIRD_PARTY.md",
+    "LICENSE"
+  ]
+}
