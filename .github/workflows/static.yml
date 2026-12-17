@@ -1,6 +1,6 @@
 # Deploys this repository to GitHub Pages as a static site.
-# One job: check out, configure Pages, upload the whole repo as the Pages
-# artifact, deploy it. All actions are GitHub's own.
+# Upload the whole repository as a Pages artifact, then deploy it in a
+# dependent job so the artifact is available to the deployment.
 name: Deploy static content to Pages
 
 on:
@@ -11,11 +11,9 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Permissions the GITHUB_TOKEN needs to deploy to Pages
+# Default permission needed to read the repository contents.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow only one concurrent deployment, skipping runs queued between the
 # in-progress run and the latest queued one. Do not cancel in-progress runs:
@@ -25,11 +23,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single job: the site needs no build step, so upload and deploy in one place.
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    permissions:
+      contents: read
+      pages: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -44,6 +41,16 @@ jobs:
           # Upload the whole repository
           path: '.'
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
